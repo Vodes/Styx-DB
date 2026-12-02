@@ -2,7 +2,7 @@ import moe.styx.common.extension.eqI
 import moe.styx.db.*
 import moe.styx.db.tables.*
 
-//fun getDBClient(database: String = "Styx2"): StyxDBClient {
+// fun getDBClient(database: String = "Styx2"): StyxDBClient {
 //    return StyxDBClient(
 //        "com.mysql.cj.jdbc.Driver",
 //        "jdbc:mysql://redacted/$database?" +
@@ -10,7 +10,7 @@ import moe.styx.db.tables.*
 //        "redacted",
 //        "redacted"
 //    )
-//}
+// }
 
 val dbClient by lazy {
     DBClient("jdbc:postgresql://redacted/Styx", "org.postgresql.Driver", "styxuser", "redacted")

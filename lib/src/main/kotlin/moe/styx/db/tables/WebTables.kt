@@ -25,16 +25,14 @@ object WebTempLinkTable : Table("web_temp_links") {
         it[file] = item.file
     }
 
-    fun query(block: WebTempLinkTable.() -> List<ResultRow>): List<WebTempLink> {
-        return block(this).map {
-            WebTempLink(
-                it[urlSegment],
-                it[createdAt],
-                it[expiresAt],
-                it[userID],
-                it[file]
-            )
-        }
+    fun query(block: WebTempLinkTable.() -> List<ResultRow>): List<WebTempLink> = block(this).map {
+        WebTempLink(
+            it[urlSegment],
+            it[createdAt],
+            it[expiresAt],
+            it[userID],
+            it[file]
+        )
     }
 }
 
@@ -53,15 +51,13 @@ object WebLoginTable : Table("web_login") {
         it[expiresAt] = item.expiresAt
     }
 
-    fun query(block: WebLoginTable.() -> List<ResultRow>): List<WebLogin> {
-        return block(this).map {
-            WebLogin(
-                it[userID],
-                it[createdAt],
-                it[expiresAt],
-                it[token]
-            )
-        }
+    fun query(block: WebLoginTable.() -> List<ResultRow>): List<WebLogin> = block(this).map {
+        WebLogin(
+            it[userID],
+            it[createdAt],
+            it[expiresAt],
+            it[token]
+        )
     }
 }
 
@@ -86,17 +82,15 @@ object ShowVotingTable : Table("show_voting") {
         it[messageID] = item.messageID
     }
 
-    fun query(block: ShowVotingTable.() -> List<ResultRow>): List<ShowVoting> {
-        return block(this).map {
-            ShowVoting(
-                it[title],
-                it[anilistID],
-                it[votes],
-                it[hasVeto],
-                it[serverID],
-                it[channelID],
-                it[messageID]
-            )
-        }
+    fun query(block: ShowVotingTable.() -> List<ResultRow>): List<ShowVoting> = block(this).map {
+        ShowVoting(
+            it[title],
+            it[anilistID],
+            it[votes],
+            it[hasVeto],
+            it[serverID],
+            it[channelID],
+            it[messageID]
+        )
     }
 }

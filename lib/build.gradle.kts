@@ -1,8 +1,18 @@
 plugins {
     alias(libs.plugins.jvm)
     alias(libs.plugins.serialization)
+    alias(libs.plugins.ktlint)
     `java-library`
     `maven-publish`
+}
+
+ktlint {
+    version.set(libs.versions.ktlint.get())
+    filter {
+        exclude { element ->
+            element.file.invariantSeparatorsPath.contains("/build/generated/")
+        }
+    }
 }
 
 group = "moe.styx"

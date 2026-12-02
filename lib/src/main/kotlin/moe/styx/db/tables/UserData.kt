@@ -11,7 +11,6 @@ import org.jetbrains.exposed.v1.core.Table
 import org.jetbrains.exposed.v1.jdbc.upsert
 import org.jetbrains.exposed.v1.json.json as jsonCol
 
-
 object FavouriteTable : Table("user_favourite") {
     val mediaID = reference("mediaID", MediaTable.GUID, onDelete = ReferenceOption.CASCADE, onUpdate = ReferenceOption.CASCADE)
     val userID = reference("userID", UserTable.GUID, onDelete = ReferenceOption.CASCADE, onUpdate = ReferenceOption.CASCADE)
@@ -25,14 +24,12 @@ object FavouriteTable : Table("user_favourite") {
         it[added] = item.added
     }
 
-    fun query(block: FavouriteTable.() -> List<ResultRow>): List<Favourite> {
-        return block(this).map {
-            Favourite(
-                it[mediaID],
-                it[userID],
-                it[added]
-            )
-        }
+    fun query(block: FavouriteTable.() -> List<ResultRow>): List<Favourite> = block(this).map {
+        Favourite(
+            it[mediaID],
+            it[userID],
+            it[added]
+        )
     }
 }
 
@@ -55,17 +52,15 @@ object MediaWatchedTable : Table("user_media_watched") {
         it[maxProgress] = item.maxProgress
     }
 
-    fun query(block: MediaWatchedTable.() -> List<ResultRow>): List<MediaWatched> {
-        return block(this).map {
-            MediaWatched(
-                it[entryID],
-                it[userID],
-                it[lastWatched],
-                it[progress],
-                it[progressPercent],
-                it[maxProgress]
-            )
-        }
+    fun query(block: MediaWatchedTable.() -> List<ResultRow>): List<MediaWatched> = block(this).map {
+        MediaWatched(
+            it[entryID],
+            it[userID],
+            it[lastWatched],
+            it[progress],
+            it[progressPercent],
+            it[maxProgress]
+        )
     }
 }
 
@@ -82,13 +77,11 @@ object UserMediaPreferencesTable : Table("user_media_preferences") {
         it[mediaPreference] = item.mediaPreferences
     }
 
-    fun query(block: UserMediaPreferencesTable.() -> List<ResultRow>): List<UserMediaPreferences> {
-        return block(this).map {
-            UserMediaPreferences(
-                it[userID],
-                it[mediaID],
-                it[mediaPreference]
-            )
-        }
+    fun query(block: UserMediaPreferencesTable.() -> List<ResultRow>): List<UserMediaPreferences> = block(this).map {
+        UserMediaPreferences(
+            it[userID],
+            it[mediaID],
+            it[mediaPreference]
+        )
     }
 }

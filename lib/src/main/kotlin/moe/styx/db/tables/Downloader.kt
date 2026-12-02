@@ -26,15 +26,13 @@ object DownloaderTargetsTable : Table("media_download_target") {
         it[outputDir] = item.outputDir
     }
 
-    fun query(block: DownloaderTargetsTable.() -> List<ResultRow>): List<DownloaderTarget> {
-        return block(this).map {
-            DownloaderTarget(
-                it[mediaID],
-                it[options].toMutableList(),
-                it[namingTemplate],
-                it[titleTemplate],
-                it[outputDir]
-            )
-        }
+    fun query(block: DownloaderTargetsTable.() -> List<ResultRow>): List<DownloaderTarget> = block(this).map {
+        DownloaderTarget(
+            it[mediaID],
+            it[options].toMutableList(),
+            it[namingTemplate],
+            it[titleTemplate],
+            it[outputDir]
+        )
     }
 }

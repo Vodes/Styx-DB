@@ -8,6 +8,8 @@ hikari = "7.0.2"
 exposed = "1.1.1"
 postgre = "42.7.7"
 mysql = "9.3.0"
+ktlintPlugin = "14.2.0"
+ktlint = "1.8.0"
 
 [libraries]
 styx-common = { module = "moe.styx:styx-common-jvm", version.ref = "styx-common" }
@@ -23,3 +25,4 @@ jetbrains-exposed-json = { module = "org.jetbrains.exposed:exposed-json", versio
 [plugins]
 jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintPlugin" }

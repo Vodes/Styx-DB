@@ -27,16 +27,14 @@ object LogTable : Table("logs") {
         it[time] = item.time
     }
 
-    fun query(block: LogTable.() -> List<ResultRow>): List<Log> {
-        return block(this).map {
-            Log(
-                it[userID],
-                it[deviceID],
-                LogType.valueOf(it[type]),
-                it[content],
-                it[time]
-            )
-        }
+    fun query(block: LogTable.() -> List<ResultRow>): List<Log> = block(this).map {
+        Log(
+            it[userID],
+            it[deviceID],
+            LogType.valueOf(it[type]),
+            it[content],
+            it[time]
+        )
     }
 }
 
@@ -53,9 +51,15 @@ object ChangesTable : Table("change") {
         val new = (current ?: Changes(0, 0))
             .copy(media = if (media) now else current?.media ?: 0, entry = if (entry) now else current?.entry ?: 0)
         if (current != null) {
-            update { it[lastMediaChange] = new.media; it[lastEntryChange] = new.entry }
+            update {
+                it[lastMediaChange] = new.media
+                it[lastEntryChange] = new.entry
+            }
         } else {
-            insert { it[lastMediaChange] = new.media; it[lastEntryChange] = new.entry }
+            insert {
+                it[lastMediaChange] = new.media
+                it[lastEntryChange] = new.entry
+            }
         }
     }
 
@@ -99,13 +103,11 @@ object ProxyServerTable : Table("proxy_servers") {
         it[country] = item.country
     }
 
-    fun query(block: ProxyServerTable.() -> List<ResultRow>): List<ProxyServer> {
-        return block(this).map {
-            ProxyServer(
-                it[name],
-                it[baseURL],
-                it[country],
-            )
-        }
+    fun query(block: ProxyServerTable.() -> List<ResultRow>): List<ProxyServer> = block(this).map {
+        ProxyServer(
+            it[name],
+            it[baseURL],
+            it[country],
+        )
     }
 }

@@ -44,22 +44,20 @@ object DeviceTable : Table("device") {
         it[isDevDevice] = item.isDevDevice
     }
 
-    fun query(block: DeviceTable.() -> List<ResultRow> = { selectAll().toList() }): List<Device> {
-        return block(this).map {
-            Device(
-                it[GUID],
-                it[userID],
-                it[deviceName],
-                it[deviceInfo],
-                it[lastUsed] ?: 0,
-                it[accessToken] ?: "",
-                it[watchToken] ?: "",
-                it[refreshToken],
-                it[tokenExpiry] ?: 0,
-                it[added] ?: 0,
-                it[isDevDevice] ?: 0
-            )
-        }
+    fun query(block: DeviceTable.() -> List<ResultRow> = { selectAll().toList() }): List<Device> = block(this).map {
+        Device(
+            it[GUID],
+            it[userID],
+            it[deviceName],
+            it[deviceInfo],
+            it[lastUsed] ?: 0,
+            it[accessToken] ?: "",
+            it[watchToken] ?: "",
+            it[refreshToken],
+            it[tokenExpiry] ?: 0,
+            it[added] ?: 0,
+            it[isDevDevice] ?: 0
+        )
     }
 
     fun delete(item: Device): Boolean {
@@ -124,14 +122,12 @@ object UnregisteredDeviceTable : Table("device_unregistered") {
         it[code] = item.code
     }
 
-    fun query(block: UnregisteredDeviceTable.() -> List<ResultRow>): List<UnregisteredDevice> {
-        return block(this).map {
-            UnregisteredDevice(
-                it[GUID],
-                it[deviceInfo],
-                it[codeExpiry],
-                it[code]
-            )
-        }
+    fun query(block: UnregisteredDeviceTable.() -> List<ResultRow>): List<UnregisteredDevice> = block(this).map {
+        UnregisteredDevice(
+            it[GUID],
+            it[deviceInfo],
+            it[codeExpiry],
+            it[code]
+        )
     }
 }

@@ -40,24 +40,22 @@ object MediaEntryTable : Table("media_entries") {
         it[originalParentFolder] = item.originalParentFolder
     }
 
-    fun query(block: MediaEntryTable.() -> List<ResultRow>): List<MediaEntry> {
-        return block(this).map {
-            MediaEntry(
-                it[GUID],
-                it[mediaID],
-                it[timestamp],
-                it[entryNumber],
-                it[nameEN],
-                it[nameDE],
-                it[synopsisEN],
-                it[synopsisDE],
-                it[thumbID],
-                it[filePath],
-                it[fileSize] ?: 0,
-                it[originalName],
-                it[originalParentFolder]
-            )
-        }
+    fun query(block: MediaEntryTable.() -> List<ResultRow>): List<MediaEntry> = block(this).map {
+        MediaEntry(
+            it[GUID],
+            it[mediaID],
+            it[timestamp],
+            it[entryNumber],
+            it[nameEN],
+            it[nameDE],
+            it[synopsisEN],
+            it[synopsisDE],
+            it[thumbID],
+            it[filePath],
+            it[fileSize] ?: 0,
+            it[originalName],
+            it[originalParentFolder]
+        )
     }
 }
 
@@ -82,17 +80,15 @@ object MediaInfoTable : Table("media_info") {
         it[hasGermanSub] = item.hasGermanSub
     }
 
-    fun query(block: MediaInfoTable.() -> List<ResultRow>): List<MediaInfo> {
-        return block(this).map {
-            MediaInfo(
-                it[entryID],
-                it[videoCodec],
-                it[videoBitdepth],
-                it[videoRes],
-                it[hasEnglishDub],
-                it[hasGermanDub],
-                it[hasGermanSub]
-            )
-        }
+    fun query(block: MediaInfoTable.() -> List<ResultRow>): List<MediaInfo> = block(this).map {
+        MediaInfo(
+            it[entryID],
+            it[videoCodec],
+            it[videoBitdepth],
+            it[videoRes],
+            it[hasEnglishDub],
+            it[hasGermanDub],
+            it[hasGermanSub]
+        )
     }
 }

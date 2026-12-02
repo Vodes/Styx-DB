@@ -7,7 +7,6 @@ import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.jdbc.upsert
 import org.jetbrains.exposed.v1.json.json as jsonCol
 
-
 object MediaTable : Table("media") {
     val GUID = varchar("GUID", 36)
     val name = mediumText("name")
@@ -87,27 +86,25 @@ object MediaTable : Table("media") {
         it[added] = item.added
     }
 
-    fun query(block: MediaTable.() -> List<ResultRow>): List<Media> {
-        return block(this).map {
-            Media(
-                it[GUID],
-                it[name],
-                it[nameJP],
-                it[nameEN],
-                it[synopsisEN],
-                it[synopsisDE],
-                it[thumbID],
-                it[bannerID],
-                it[categoryID],
-                it[prequel],
-                it[sequel],
-                it[genres],
-                it[tags],
-                it[metadataMap]?.let { runCatching { json.encodeToString(it) }.getOrNull() },
-                it[isSeries],
-                it[added]
-            )
-        }
+    fun query(block: MediaTable.() -> List<ResultRow>): List<Media> = block(this).map {
+        Media(
+            it[GUID],
+            it[name],
+            it[nameJP],
+            it[nameEN],
+            it[synopsisEN],
+            it[synopsisDE],
+            it[thumbID],
+            it[bannerID],
+            it[categoryID],
+            it[prequel],
+            it[sequel],
+            it[genres],
+            it[tags],
+            it[metadataMap]?.let { runCatching { json.encodeToString(it) }.getOrNull() },
+            it[isSeries],
+            it[added]
+        )
     }
 }
 
@@ -130,17 +127,15 @@ object ImageTable : Table("images") {
         it[type] = item.type
     }
 
-    fun query(block: ImageTable.() -> List<ResultRow>): List<Image> {
-        return block(this).map {
-            Image(
-                it[GUID],
-                it[hasWEBP],
-                it[hasJPG],
-                it[hasPNG],
-                it[externalURL],
-                it[type]
-            )
-        }
+    fun query(block: ImageTable.() -> List<ResultRow>): List<Image> = block(this).map {
+        Image(
+            it[GUID],
+            it[hasWEBP],
+            it[hasJPG],
+            it[hasPNG],
+            it[externalURL],
+            it[type]
+        )
     }
 }
 
@@ -164,17 +159,15 @@ object MediaScheduleTable : Table("media_schedule") {
         it[finalEpisodeCount] = item.finalEpisodeCount
     }
 
-    fun query(block: MediaScheduleTable.() -> List<ResultRow>): List<MediaSchedule> {
-        return block(this).map {
-            MediaSchedule(
-                it[mediaID],
-                ScheduleWeekday.valueOf(it[day]),
-                it[hour],
-                it[minute],
-                it[isEstimated],
-                it[finalEpisodeCount] ?: 0
-            )
-        }
+    fun query(block: MediaScheduleTable.() -> List<ResultRow>): List<MediaSchedule> = block(this).map {
+        MediaSchedule(
+            it[mediaID],
+            ScheduleWeekday.valueOf(it[day]),
+            it[hour],
+            it[minute],
+            it[isEstimated],
+            it[finalEpisodeCount] ?: 0
+        )
     }
 }
 
@@ -195,16 +188,14 @@ object CategoryTable : Table("media_category") {
         it[name] = item.name
     }
 
-    fun query(block: CategoryTable.() -> List<ResultRow>): List<Category> {
-        return block(this).map {
-            Category(
-                it[GUID],
-                it[sort],
-                it[isSeries],
-                it[isVisible],
-                it[name]
-            )
-        }
+    fun query(block: CategoryTable.() -> List<ResultRow>): List<Category> = block(this).map {
+        Category(
+            it[GUID],
+            it[sort],
+            it[isSeries],
+            it[isVisible],
+            it[name]
+        )
     }
 }
 
